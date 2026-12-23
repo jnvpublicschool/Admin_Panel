@@ -16,11 +16,7 @@
     item.toggleClass("dropdown-open");
   });
 
-  $(document).on("click", ".sidebar-toggle", function () {
-    $(this).toggleClass("active");
-    $(".sidebar").toggleClass("active");
-    $(".dashboard-main").toggleClass("active");
-  });
+  // sidebar-toggle is handled in PageRenderer.jsx
 
   $(document).on("click", ".sidebar-mobile-toggle", function () {
     $(".sidebar").addClass("sidebar-open");

@@ -15,6 +15,14 @@ export default function PageRenderer({ html, title }) {
     if (!el) return;
 
     const handleClick = (e) => {
+      const toggleBtn = e.target.closest(".sidebar-toggle");
+      if (toggleBtn) {
+        toggleBtn.classList.toggle("active");
+        el.querySelector(".sidebar")?.classList.toggle("active");
+        el.querySelector(".dashboard-main")?.classList.toggle("active");
+        return;
+      }
+
       const anchor = e.target.closest("a");
       if (!anchor) return;
       const href = anchor.getAttribute("href");

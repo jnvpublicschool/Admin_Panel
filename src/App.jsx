@@ -59,7 +59,6 @@ import StudentCategory from "./pages/StudentCategory.jsx";
 import StudentDetails from "./pages/StudentDetails.jsx";
 import StudentList from "./pages/StudentList.jsx";
 import SubjectList from "./pages/SubjectList.jsx";
-import SubscriptionPlan from "./pages/SubscriptionPlan.jsx";
 import SuspendedStudent from "./pages/SuspendedStudent.jsx";
 import TeacherAttendance from "./pages/TeacherAttendance.jsx";
 import TeacherDetails from "./pages/TeacherDetails.jsx";
@@ -188,8 +187,6 @@ export default function App() {
       <Route path="/student-list.html" element={<StudentList />} />
       <Route path="/subject-list" element={<SubjectList />} />
       <Route path="/subject-list.html" element={<SubjectList />} />
-      <Route path="/subscription-plan" element={<SubscriptionPlan />} />
-      <Route path="/subscription-plan.html" element={<SubscriptionPlan />} />
       <Route path="/suspended-student" element={<SuspendedStudent />} />
       <Route path="/suspended-student.html" element={<SuspendedStudent />} />
       <Route path="/teacher-attendance" element={<TeacherAttendance />} />

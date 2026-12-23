@@ -14568,7 +14568,7 @@ table.dataTable td.dt-type-date {
   width: 86px;
 }
 
-.sidebar.active:hover {
+.sidebar.active.no-hover-expand {
   width: auto;
 }
 
@@ -14577,45 +14577,45 @@ table.dataTable td.dt-type-date {
 }
 
 @media (min-width: 1200px) {
-  .sidebar.active:hover {
+  .sidebar.active.no-hover-expand {
     inset-inline-start: 0;
   }
 }
 @media (min-width: 1400px) {
-  .sidebar.active:hover {
+  .sidebar.active.no-hover-expand {
     width: 17.1875rem;
   }
 }
 @media (min-width: 1650px) {
-  .sidebar.active:hover {
+  .sidebar.active.no-hover-expand {
     width: 19.5rem;
   }
 }
-.sidebar.active:hover .sidebar-logo img.light-logo {
+.sidebar.active.no-hover-expand .sidebar-logo img.light-logo {
   display: inline-block;
 }
 
-.sidebar.active:hover .sidebar-logo img.logo-icon {
+.sidebar.active.no-hover-expand .sidebar-logo img.logo-icon {
   display: none;
 }
 
-.sidebar.active:hover .sidebar-menu li a span {
+.sidebar.active.no-hover-expand .sidebar-menu li a span {
   display: inline-block;
 }
 
-.sidebar.active:hover .sidebar-menu li a .menu-icon {
+.sidebar.active.no-hover-expand .sidebar-menu li a .menu-icon {
   margin-inline-end: 0.5rem;
 }
 
-.sidebar.active:hover .sidebar-menu li.dropdown.dropdown-open .sidebar-submenu, .sidebar.active:hover .sidebar-menu li.dropdown.open .sidebar-submenu {
+.sidebar.active.no-hover-expand .sidebar-menu li.dropdown.dropdown-open .sidebar-submenu, .sidebar.active.no-hover-expand .sidebar-menu li.dropdown.open .sidebar-submenu {
   display: block !important;
 }
 
-.sidebar.active:hover .sidebar-menu li.sidebar-menu-group-title {
+.sidebar.active.no-hover-expand .sidebar-menu li.sidebar-menu-group-title {
   display: inline-block;
 }
 
-.sidebar.active:hover .sidebar-menu li.dropdown a::after {
+.sidebar.active.no-hover-expand .sidebar-menu li.dropdown a::after {
   display: inline-block;
 }
 
@@ -14689,11 +14689,11 @@ table.dataTable td.dt-type-date {
   background-color: var(--white);
 }
 
-[data-theme=dark] .sidebar.active:hover .sidebar-logo img.light-logo {
+[data-theme=dark] .sidebar.active.no-hover-expand .sidebar-logo img.light-logo {
   display: none;
 }
 
-[data-theme=dark] .sidebar.active:hover .sidebar-logo img.dark-logo {
+[data-theme=dark] .sidebar.active.no-hover-expand .sidebar-logo img.dark-logo {
   display: inline-block;
 }
 
@@ -14939,4 +14939,51 @@ table.dataTable td.dt-type-date {
 
 [dir=rtl] .ri-arrow-left-s-line:before {
   content: "\ea6e";
+}
+
+/* Prevent wide tables from overflowing cards/viewport */
+.dashboard-main {
+  overflow-x: hidden;
+}
+.card-body > .p-0:has(> table),
+.p-0:has(> .data-table),
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide school name text when sidebar is collapsed */
+.sidebar.active .sidebar-logo-text {
+  display: none !important;
+}
+
+/* Fixed top navbar */
+.navbar-header {
+  position: fixed !important;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 999;
+  background-color: #fff;
+}
+@media (min-width: 1200px) {
+  .navbar-header {
+    left: 13.75rem;
+  }
+  .dashboard-main.active .navbar-header {
+    left: 5.375rem;
+  }
+}
+@media (min-width: 1400px) {
+  .navbar-header {
+    left: 17.1875rem;
+  }
+}
+@media (min-width: 1650px) {
+  .navbar-header {
+    left: 19.5rem;
+  }
+}
+.dashboard-main-body {
+  padding-top: 84px !important;
 }
